@@ -13,6 +13,8 @@ import swaggerPlugin from "./plugins/swagger.js";
 import jwtPlugin from "./plugins/jwt.js";
 import { errorHandler } from "./utils/errorhandler.js";
 
+import authRoutes from "./modules/auth/routes.js";
+
 export function buildApp(): FastifyInstance {
   const app = Fastify({
     logger: loggerConfig,
@@ -33,6 +35,8 @@ export function buildApp(): FastifyInstance {
 
   app.register(swaggerPlugin);
   app.register(jwtPlugin);
+
+  app.register(authRoutes, { prefix: "/auth" });
 
   app.get("/health", { schema: { tags: ["system"] } }, async () => ({
     status: "ok",
